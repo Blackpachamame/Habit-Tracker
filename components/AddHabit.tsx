@@ -1,16 +1,20 @@
 import { useAppContext } from "@/context/AppContext";
-import { addHabit } from "@/context/appActions";
 import { useState } from "react";
 import { Keyboard, Pressable, Text, TextInput, View } from "react-native";
 
 export function AddHabit() {
   const [title, setTitle] = useState("");
-  const { dispatch } = useAppContext();
+  const { actions } = useAppContext();
 
   function handleSubmit() {
-    addHabit(dispatch, { title });
-    setTitle("");
-    Keyboard.dismiss();
+    const success = actions.habits.add(title);
+
+    if (success) {
+      setTitle("");
+      Keyboard.dismiss();
+    } else {
+      alert("Error al crear hábito: Ya existe un hábito con ese nombre.");
+    }
   }
 
   return (

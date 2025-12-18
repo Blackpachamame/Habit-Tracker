@@ -1,21 +1,20 @@
-import { deleteHabit, reactivateHabit } from "@/context/appActions";
 import { useAppContext } from "@/context/AppContext";
 import { useState } from "react";
 import { FlatList } from "react-native";
 import { ArchivedHabitItem } from "./ArchivedHabitItem";
 
 export function ArchivedHabitList() {
-  const { state, dispatch } = useAppContext();
+  const { state, actions } = useAppContext();
   const archivedHabits = state.habits.filter((h) => h.archived);
   const [openId, setOpenId] = useState<string | null>(null);
 
   const handleReactivate = (habitId: string) => {
-    reactivateHabit(dispatch, habitId);
+    actions.habits.toggleArchive(habitId);
     setOpenId(null);
   };
 
   const handleDelete = (habitId: string) => {
-    deleteHabit(state, dispatch, habitId);
+    actions.habits.delete(habitId);
     setOpenId(null);
   };
 

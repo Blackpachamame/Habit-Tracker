@@ -1,4 +1,3 @@
-import { toggleRecord } from "@/context/appActions";
 import { useAppContext } from "@/context/AppContext";
 import { hasRecord } from "@/utils/records";
 import { FlatList, Pressable, Text } from "react-native";
@@ -6,7 +5,7 @@ import { FlatList, Pressable, Text } from "react-native";
 export function HabitList() {
   const {
     state: { habits, records, selectedDate },
-    dispatch,
+    actions,
   } = useAppContext();
 
   const activeHabits = habits.filter((h) => !h.archived);
@@ -20,9 +19,7 @@ export function HabitList() {
 
         return (
           <Pressable
-            onPress={() =>
-              toggleRecord({ habits, records, selectedDate }, dispatch, item.id, selectedDate)
-            }
+            onPress={() => actions.records.toggle(item.id, selectedDate)}
             className="flex-row items-center p-4 border-b border-gray-700">
             <Text
               className={`flex-1 text-base ${

@@ -7,11 +7,9 @@ export type AppState = {
 };
 
 export type AppAction =
-  | { type: "SET_SELECTED_DATE"; payload: { date: string } }
+  | { type: "SET_SELECTED_DATE"; payload: string }
   | { type: "ADD_HABIT"; payload: Habit }
   | { type: "UPDATE_HABIT"; payload: Habit }
-  | { type: "ARCHIVE_HABIT"; payload: { habitId: string } }
-  | { type: "PAUSE_HABIT"; payload: { habitId: string } }
   | { type: "DELETE_HABIT"; payload: string }
   | { type: "DELETE_RECORDS_BY_HABIT"; payload: string }
   | { type: "ADD_RECORD"; payload: DailyRecord }
@@ -22,13 +20,25 @@ export function appReducer(state: AppState, action: AppAction): AppState {
     case "SET_SELECTED_DATE":
       return {
         ...state,
-        selectedDate: action.payload.date,
+        selectedDate: action.payload,
       };
 
     case "ADD_HABIT":
       return {
         ...state,
         habits: [...state.habits, action.payload],
+      };
+
+    case "UPDATE_HABIT":
+      return {
+        ...state,
+        habits: state.habits.map((h) => (h.id === action.payload.id ? action.payload : h)),
+      };
+
+    case "DELETE_HABIT":
+      return {
+        ...state,
+        habits: state.habits.filter((h) => h.id !== action.payload),
       };
 
     case "ADD_RECORD":
@@ -45,27 +55,11 @@ export function appReducer(state: AppState, action: AppAction): AppState {
         ),
       };
 
-    case "UPDATE_HABIT":
-      return {
-        ...state,
-        habits: state.habits.map((h) => (h.id === action.payload.id ? action.payload : h)),
-      };
-
-    case "DELETE_HABIT":
-      return {
-        ...state,
-        habits: state.habits.filter((h) => h.id !== action.payload),
-      };
-
     case "DELETE_RECORDS_BY_HABIT":
       return {
         ...state,
         records: state.records.filter((r) => r.habitId !== action.payload),
       };
-
-    case "ARCHIVE_HABIT":
-    case "PAUSE_HABIT":
-      return state; // acciones declaradas, aún no implementadas
 
     default:
       return state;

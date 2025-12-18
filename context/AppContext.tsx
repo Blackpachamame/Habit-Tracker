@@ -1,12 +1,13 @@
 import { createContext, ReactNode, useContext, useMemo, useReducer } from "react";
-import { AppAction, appReducer, AppState } from "./appReducer";
+import { createAppActions } from "./appActionBindings";
+import { appReducer, AppState } from "./appReducer";
 
 type AppContextValue = {
   state: AppState;
-  dispatch: React.Dispatch<AppAction>;
+  actions: ReturnType<typeof createAppActions>;
 };
 
-const AppContext = createContext<AppContextValue | undefined>(undefined);
+const AppContext = createContext<AppContextValue | null>(null);
 
 function makeInitialState(): AppState {
   return {
@@ -19,12 +20,16 @@ function makeInitialState(): AppState {
 
 export function AppProvider({ children }: { children: ReactNode }) {
   // lazy init para que la fecha se calcule sólo en la primera renderización
-  const [state, dispatch] = useReducer(appReducer, undefined as unknown as AppState, () =>
-    makeInitialState()
+  const [state, dispatch] = useReducer(
+    appReducer,
+    undefined as unknown as AppState,
+    makeInitialState
   );
 
+  const actions = useMemo(() => createAppActions(state, dispatch), [state, dispatch]);
+
   // Memoizamos el value para evitar re-renders innecesarios en consumidores
-  const value = useMemo(() => ({ state, dispatch }), [state, dispatch]);
+  const value = useMemo(() => ({ state, actions }), [state, actions]);
 
   return <AppContext value={value}>{children}</AppContext>;
 }
