@@ -1,6 +1,6 @@
 import { useAppContext } from "@/context/AppContext";
 import { useState } from "react";
-import { FlatList } from "react-native";
+import { FlatList, Text, View } from "react-native";
 import { ArchivedHabitItem } from "./ArchivedHabitItem";
 
 export function ArchivedHabitList() {
@@ -36,6 +36,11 @@ export function ArchivedHabitList() {
           />
         );
       }}
+      ListEmptyComponent={
+        <View className="flex-1 items-center justify-center py-8">
+          <Text className="text-gray-400">Aún no tenés hábitos archivados</Text>
+        </View>
+      }
     />
   );
 }

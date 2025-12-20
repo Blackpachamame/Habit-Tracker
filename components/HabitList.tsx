@@ -1,6 +1,7 @@
 import { useAppContext } from "@/context/AppContext";
 import { hasRecord } from "@/utils/records";
-import { FlatList, Pressable, Text } from "react-native";
+import { FlatList, Text, View } from "react-native";
+import { HabitItem } from "./HabitItem";
 
 export function HabitList() {
   const {
@@ -18,20 +19,18 @@ export function HabitList() {
         const completed = hasRecord(records, item.id, selectedDate);
 
         return (
-          <Pressable
-            onPress={() => actions.records.toggle(item.id, selectedDate)}
-            className="flex-row items-center p-4 border-b border-gray-700">
-            <Text
-              className={`flex-1 text-base ${
-                completed ? "text-gray-400 line-through" : "text-white"
-              }`}>
-              {item.title}
-            </Text>
-
-            {completed && <Text className="text-green-500 text-lg">✓</Text>}
-          </Pressable>
+          <HabitItem
+            habit={item}
+            completed={completed}
+            onToggle={() => actions.records.toggle(item.id, selectedDate)}
+          />
         );
       }}
+      ListEmptyComponent={
+        <View className="flex-1 items-center justify-center py-8">
+          <Text className="text-gray-400">Aún no tenés hábitos</Text>
+        </View>
+      }
     />
   );
 }
