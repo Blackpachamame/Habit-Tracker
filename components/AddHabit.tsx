@@ -1,10 +1,12 @@
 import { useAppContext } from "@/context/AppContext";
+import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Keyboard, Pressable, Text, TextInput, View } from "react-native";
+import { Alert, Keyboard, Pressable, Text, TextInput, View } from "react-native";
 
 export function AddHabit() {
   const [title, setTitle] = useState("");
   const { actions } = useAppContext();
+  const router = useRouter();
 
   function handleSubmit() {
     const success = actions.habits.add(title);
@@ -12,8 +14,10 @@ export function AddHabit() {
     if (success) {
       setTitle("");
       Keyboard.dismiss();
+      Alert.alert("Hábito creado");
+      router.replace("/(tabs)");
     } else {
-      alert("Error al crear hábito: Ya existe un hábito con ese nombre.");
+      Alert.alert("Error", "Ya existe un hábito con ese nombre.");
     }
   }
 

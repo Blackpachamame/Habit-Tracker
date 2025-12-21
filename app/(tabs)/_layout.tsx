@@ -2,7 +2,7 @@ import { getTabs } from "@/navigation/tabs";
 import { Ionicons } from "@expo/vector-icons";
 import { Link, Tabs } from "expo-router";
 
-import { Pressable } from "react-native";
+import { Pressable, View } from "react-native";
 
 export default function TabsLayout() {
   const tabs = getTabs();
@@ -21,11 +21,21 @@ export default function TabsLayout() {
             headerRight:
               tab.route === "index"
                 ? () => (
-                    <Link href="/archived" asChild>
-                      <Pressable className="pr-4">
-                        <Ionicons name="archive-outline" size={22} />
-                      </Pressable>
-                    </Link>
+                    <View className="flex-row items-center gap-4 pr-4">
+                      {/* Archivados */}
+                      <Link href="/archived" asChild>
+                        <Pressable>
+                          <Ionicons name="archive-outline" size={22} />
+                        </Pressable>
+                      </Link>
+
+                      {/* Agregar hábito */}
+                      <Link href="/habit/new" asChild>
+                        <Pressable>
+                          <Ionicons name="add" size={24} />
+                        </Pressable>
+                      </Link>
+                    </View>
                   )
                 : undefined,
           }}

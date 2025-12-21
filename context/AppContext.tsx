@@ -11,10 +11,43 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 function makeInitialState(): AppState {
   return {
-    habits: [],
-    records: [],
-    // YYYY-MM-DD para evitar validaciones innecesarias en la UI
-    selectedDate: new Date().toISOString().slice(0, 10),
+    habits: [
+      {
+        id: "habit-1",
+        title: "Leer 10 páginas",
+        archived: false,
+      },
+      {
+        id: "habit-2",
+        title: "Hacer ejercicio",
+        archived: false,
+      },
+      {
+        id: "habit-3",
+        title: "Meditar",
+        archived: true,
+      },
+    ],
+
+    records: [
+      {
+        id: "record-1",
+        habitId: "habit-1",
+        date: "2025-01-10",
+      },
+      {
+        id: "record-2",
+        habitId: "habit-1",
+        date: "2025-01-11",
+      },
+      {
+        id: "record-3",
+        habitId: "habit-2",
+        date: "2025-01-11",
+      },
+    ],
+
+    selectedDate: "2025-01-11",
   };
 }
 
