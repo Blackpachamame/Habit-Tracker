@@ -73,6 +73,7 @@ export function HabitList() {
         visible={!!selectedHabit}
         primaryAction={actionsForModal?.primary}
         secondaryAction={actionsForModal?.secondary}
+        confirmOnSecondary={actionsForModal?.secondary?.label === "Eliminar"}
         onClose={() => setSelectedHabitId(null)}
       />
     </>
